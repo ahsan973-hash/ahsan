@@ -27,11 +27,11 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
         uses: gradle/gradle-build-action@v3
@@ -44,3 +44,4 @@ jobs:
         with:
           name: Automation-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
